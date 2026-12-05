@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Carduri - Joc Social</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="cards-container"></div>
+
+    <aside class="console" id="console-panel">
+        <h3>Console Gamer</h3>
+
+        <div class="gamer-profile">
+            <input type="text" id="nickname-input" placeholder="Nickname-ul tău (ex: Costel)">
+            <div class="slots-status" id="slots-status">Sloturi ocupate: 1 / 6</div>
+        </div>
+
+                  <div class="console-controls">
+            <input type="number" id="index-input" min="1" max="6" placeholder="Slot # (1-6)">
+
+            <!-- Buton stilizat Cameră / Galerie + Miniatură Preview -->
+            <div class="photo-picker-row">
+                <label for="photo-input" class="custom-file-btn">📷 Poză / Cameră</label>
+                <input type="file" id="photo-input" accept="image/*" hidden>
+                <img id="photo-preview" class="photo-preview" alt="Preview" style="display: none;">
+            </div>
+
+            <!-- Selector rapid din Marele Bazin (Album PestePoze) -->
+            <select id="cloud-photo-select" class="cloud-select">
+                <option value="">☁️ Sau alege din Album PestePoze...</option>
+            </select>
+
+            <input type="text" id="message-input" placeholder="Mesaj secret...">
+
+            <!-- Bifă pentru Modul Solo / Superstițios -->
+            <label class="fill-all-label">
+                <input type="checkbox" id="fill-all-checkbox">
+                <span>Ocupă toate sloturile libere</span>
+            </label>
+
+            <button id="add-btn">Ocupă Slot & Flip</button>
+            <button id="draw-btn" class="draw-btn" disabled>🚀 Trimite (1/6 ocupate)</button>
+
+<!-- Link rapid către PestePoze (apare după trimitere) -->
+<a id="open-pestepoze-link" href="https://vercel.app" target="_blank" class="open-pestepoze-btn" style="display: none;">
+    🎪 Deschide PestePoze & Votează ↗
+</a>
+        </div>
+
+
+
+        <div id="console-buttons"></div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
