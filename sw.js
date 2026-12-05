@@ -1,3 +1,11 @@
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(clients.claim());
+});
+
 self.addEventListener("fetch", (event) => {
-  // Lăsăm toate cererile să meargă direct la rețea (Supabase & GitHub Pages)
+  // Lăsăm cererile să meargă direct la rețea
 });
