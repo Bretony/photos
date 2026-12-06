@@ -8,15 +8,16 @@
      Aranjarea pozele pentru prezentare si actiune 
  =-=-=-==-==--==--=-=-=-=-=-==-=-=-=-=-=-=-=---=-=---=-==- */
 
+/* Implicit (pentru telefon): 2 carduri pe rând */
 .container {
     display: grid;
-    grid-template-columns: repeat(3, 300px);
-    grid-auto-rows: 300px; /* Automatically creates new rows if you add more than 6 items */
-    margin-left: 200px;
-    margin-top: 50px;
-    width: fit-content;
-    gap: 50px;
-    border: 1px solid black;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 960px; /* Limitează lățimea totală pe desktop (aprox. 300px/card) */
+    margin: 30px auto; /* Centrat pe pagină */
+    padding: 0 12px;
+    border: none;
 }
 
 .container .card {
@@ -24,9 +25,9 @@
     flex-direction: column;
     justify-content: flex-end;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1 / 1; /* Le păstrează perfect pătrate (ca 300x300), indiferent de lățime */
     border: 1px solid black;
-    text-decoration: none; /* Removes default link underline */
+    text-decoration: none;
     transition: transform 0.2s ease;
 }
 
@@ -478,3 +479,13 @@ This pins the console cleanly to the right side of the screen:
         grid-template-columns: 1fr;
     }
 }
+/* Pentru tabletă și desktop (ecrane mai mari de 768px): 3 carduri pe rând */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 50px;
+    }
+
+}
+
+
